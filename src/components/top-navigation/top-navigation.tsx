@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router';
 import { cn } from '@/lib/utils.ts';
 import Logo from '@/components/logo/logo.tsx';
@@ -17,11 +17,32 @@ const navLinks = [
   { title: 'About', path: '/about' },
 ];
 
-const MobileNav = () => {
+// Past this scroll offset the header condenses and gains a background.
+const SCROLL_THRESHOLD = 16;
+
+function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return scrolled;
+}
+
+const SHELL =
+  'border-b transition-[padding,background-color,border-color] duration-300 ease-in-out motion-reduce:transition-none';
+const SHELL_SOLID = 'bg-background/80 backdrop-blur-md border-border';
+const SHELL_CLEAR = 'bg-transparent border-transparent';
+
+const MobileNav = ({ scrolled }: { scrolled: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="md:hidden px-4 py-6">
+    <header
+      className={cn('md:hidden px-4', SHELL, scrolled ? 'py-3' : 'py-6', scrolled || isOpen ? SHELL_SOLID : SHELL_CLEAR)}
+    >
       <div className="flex items-center justify-between">
         <NavLink to="/" aria-label="Home">
           <Logo className="text-foreground" width={32} height={32} />
@@ -60,9 +81,16 @@ const MobileNav = () => {
   );
 };
 
-const DesktopNav = () => {
+const DesktopNav = ({ scrolled }: { scrolled: boolean }) => {
   return (
-    <header className="hidden md:flex flex-row pt-12 pb-8 px-12 md:px-10 lg:px-12 w-full">
+    <header
+      className={cn(
+        'hidden md:flex flex-row px-12 md:px-10 lg:px-12 w-full',
+        SHELL,
+        scrolled ? 'py-4' : 'pt-12 pb-8',
+        scrolled ? SHELL_SOLID : SHELL_CLEAR
+      )}
+    >
       <NavigationMenu className="w-full max-w-full">
         <NavLink to="/" aria-label="Home">
           <Logo className="text-foreground" />
@@ -93,11 +121,19 @@ const DesktopNav = () => {
   );
 };
 
+/**
+ * Fixed header that condenses on scroll. The spacer reserves the header's full
+ * (unscrolled) height in the page flow, so shrinking it never shifts the content.
+ */
 const TopNavigation = () => {
+  const scrolled = useScrolled();
   return (
     <>
-      <MobileNav />
-      <DesktopNav />
+      <div aria-hidden className="h-[88px] md:h-[120px]" />
+      <div className="fixed top-0 inset-x-0 z-40">
+        <MobileNav scrolled={scrolled} />
+        <DesktopNav scrolled={scrolled} />
+      </div>
     </>
   );
 };

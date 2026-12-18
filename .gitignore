@@ -13,3 +13,6 @@ npm-debug.log*
 # Vite
 dist-ssr
 *.local
+
+# TypeScript incremental build cache
+*.tsbuildinfo

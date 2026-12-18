@@ -3,8 +3,12 @@ import byok2 from '@/assets/images/byok2.webp';
 import byok1Preview from '@/assets/images/byok1-preview.png';
 import favorites from '@/assets/images/favorites.webp';
 import favoritesPreview from '@/assets/images/favorites-preview.png';
+import zeniaVillaWeb from '@/assets/images/zenia-villa-web.webp';
+import zeniaVillaWebPreview from '@/assets/images/zenia-villa-web-preview.webp';
 
 export type ProjectCategory = 'work-ibm' | 'work-eluvio' | 'personal' | 'meta';
+
+export type ProjectDiagram = 'ingest-pipeline' | 'live-stream-profiles';
 
 export interface ProjectImage {
   source: string;
@@ -24,6 +28,8 @@ export interface ProjectDataItem {
   tagline: string;
   year: string;
   images?: { preview: ProjectImage; all: ProjectImage[] };
+  /** Key of a code-built diagram shown on the detail page (see DIAGRAMS in work-detail.tsx). */
+  diagram?: ProjectDiagram;
   technologies: string[];
   role?: string;
   timeline?: string;
@@ -104,18 +110,19 @@ export const PROJECTS: ProjectData = {
     category: 'work-eluvio',
     featured: false,
     title: 'Ingest Pipeline Optimization',
-    tagline: 'Cut blockchain transaction costs 65% by refactoring from fragmented writes to a single-token session model',
+    tagline: 'Cut blockchain commits per ingest from 4 to 1 by consolidating the pipeline into a single write token session',
     technologies: ['JavaScript', 'Node.js', 'Blockchain', 'Eluvio Content Fabric'],
     year: '2025',
     role: 'Lead Frontend Engineer',
+    diagram: 'ingest-pipeline',
     overview:
-      "At Eluvio, media ingest is the critical path: assets can't be watched until they're fully committed to the Content Fabric. The original implementation was optimized for simplicity, not for scale. Every sub-task in the ingest pipeline — adding metadata, indexing the file, registering the asset — requested its own write token and waited for the blockchain fabric to finalize before proceeding. At a few uploads a day, this was manageable. At customer scale, it was unsustainable.",
+      "At Eluvio, media ingest is the critical path: assets can't be watched until they're fully committed to the Content Fabric. The original implementation was optimized for simplicity, not for scale. Every sub-task in the ingest pipeline — creating the production master, creating the mezzanine, starting transcode jobs, finalizing — requested its own write token and waited for the blockchain fabric to finalize before proceeding. At a few uploads a day, this was manageable. At customer scale, it was unsustainable.",
     challenge:
-      "The architecture was too chatty. Each write had its own confirmation round, creating stop-and-go latency throughout the pipeline. More critically, since every write operation on the blockchain fabric carries a gas cost, running 4–5 separate transactions per ingest file was economically unsound as we scaled. A customer ingesting 1,000 media assets monthly was paying roughly $30,000 in pure transaction overhead — most of it avoidable. The old model: 4 separate transactions × 100,000 gas each = 400,000 gas per ingest.",
+      "The architecture was too chatty. Each step committed its own write token and waited for confirmation, creating stop-and-go latency throughout the pipeline. More critically, since every write operation on the blockchain fabric carries a gas cost, running 4–5 separate transactions per ingest file was economically unsound as we scaled. We estimated a customer ingesting 1,000 media assets monthly would pay roughly $30,000 in pure transaction overhead — most of it avoidable. By our estimates, the old model: 4 separate transactions × 100,000 gas each = 400,000 gas per ingest.",
     technicalApproach:
-      "I refactored the ingest logic to operate under a single write token session. Instead of opening and committing multiple small transactions, the system now groups all operations — metadata writes, file indexing, asset registration — into a single batched payload committed once at finalization. I built state management to keep the write token active and valid across different background tasks, and added a cleanup process to handle failed jobs correctly and prevent orphaned data on the fabric. The write token opens once, does all its work, and commits when everything is ready. The new model: 1 transaction × 130,000 gas (batching adds a small overhead) = 130,000 gas per ingest.",
+      "I refactored the ingest logic to operate under a single write token session. Instead of opening and committing multiple small transactions, the system now groups all operations — master creation, mezzanine setup, job start, finalization — into a single batched payload committed once at finalization. I built state management to keep the write token active and valid across different background tasks, and added a cleanup process to handle failed jobs correctly and prevent orphaned data on the fabric. The write token opens once, does all its work, and commits when everything is ready. By our estimates, the new model: 1 transaction × 130,000 gas (batching adds a small overhead) = 130,000 gas per ingest.",
     reflection: [
-      "The numbers made the case clearly: consolidating from 4 transactions to 1 reduced per-ingest gas by ~270,000 units — a 65–70% reduction. At standard gas prices and ETH at $2,500, that dropped the per-upload cost from approximately $30 to $9.75. For a customer ingesting 1,000 assets per month, that's the difference between $30,000 and $10,000 in monthly fees — roughly $240,000 in annual savings from a single refactor.",
+      "Our estimates made the case clearly: consolidating from 4 transactions to 1 reduced per-ingest gas by ~270,000 units — a 65–70% reduction. At standard gas prices and ETH at $2,500, that dropped the per-upload cost from approximately $30 to $9.75. For a customer ingesting 1,000 assets per month, that's the difference between $30,000 and $10,000 in monthly fees — an estimated $240,000 in annual savings from a single refactor.",
       "This project reinforced that performance optimization at the infrastructure level has compounding effects. Faster finalization improved time-to-play for end users because the system no longer had to wait for multiple confirmation rounds. Reduced load on the network allowed the system to handle more concurrent uploads. The engineering effort was contained; the business impact was significant.",
     ],
   },
@@ -125,10 +132,11 @@ export const PROJECTS: ProjectData = {
     category: 'work-eluvio',
     featured: true,
     title: 'Live Stream Automation & Profile System',
-    tagline: 'Reduced live event setup time from 2+ hours to 10 minutes with a reusable 3-layer profile architecture',
+    tagline: 'Reduced live event setup time from 2–3 hours to about 10 minutes with a reusable 3-layer profile architecture',
     technologies: ['JavaScript', 'Node.js', 'API Design', 'Eluvio Content Fabric', 'CLI Tools'],
     year: '2026',
     role: 'Lead Frontend Engineer',
+    diagram: 'live-stream-profiles',
     overview:
       "Large live events at Eluvio involve configuring dozens to hundreds of simultaneous streams — each requiring precise settings for A/V ladders, DRM types, TTLs, and reconnect timeouts. Before this project, every stream was configured manually from scratch. Setting up a major event with multiple live streams could take a single operator 2–3 hours of uninterrupted work, and a single misconfiguration could cause stream failure or a DRM security vulnerability.",
     challenge:
@@ -137,7 +145,7 @@ export const PROJECTS: ProjectData = {
       "I expanded the elv-client-js API surface to support a profile-based configuration system built around a 3-layer merge strategy: the stored profile template, stream-specific live state, and operator overrides are deep-merged in order, with each layer winning over the previous where it has a value. Profiles are stored as content-addressed metadata on a 'Site Object' — every change is versioned and immutable, giving live broadcast environments a built-in audit trail. I built lifecycle management that automatically opens write tokens on both stream and site objects when a profile is applied, performs the configuration merge, and stamps a profile_last_updated tag for tracking. A concurrency-limited worker pool handles bulk updates (10–15 concurrent writes), and a monitoring UI shows profile sync status across all streams with visual drift detection based on configuration hash comparison.",
     reflection: [
       "The 3-layer merge was the key architectural decision. A naive 'copy template' approach would have created configuration drift immediately — the moment a profile changed, all streams built from it would be stale. The merge relationship means profile updates propagate automatically on the next 'Apply' call while still allowing local exceptions (like a unique reconnect timeout for a specific encoder at a specific venue). It separates global standards from local exceptions, which is exactly what live broadcast operations need.",
-      "The result was a 92% reduction in bulk event setup time — from 180 minutes to 10 minutes — and near-zero configuration errors. Operators moved from debugging JSON in a terminal during a live event to monitoring a dashboard with color-coded sync indicators. That shift in operational experience was the real win.",
+      "The result was a 90%+ reduction in bulk event setup time — from 2–3 hours to about 10 minutes — and near-zero configuration errors. Operators moved from debugging JSON in a terminal during a live event to monitoring a dashboard with color-coded sync indicators. That shift in operational experience was the real win.",
       "Building for broadcast requires a 'measure twice, cut once' mindset. I added validation schemas for dry-run merge checks before any write token is finalized, an explicit --confirm flag for bulk CLI operations, and the configuration drift detection system. When you're managing 100 streams simultaneously during a live event, the cost of a silent error is too high to skip the guardrails.",
     ],
   },
@@ -155,12 +163,21 @@ export const PROJECTS: ProjectData = {
     year: '2025',
     role: 'Engineer & Designer',
     timeline: 'Ongoing',
+    images: {
+      preview: { source: zeniaVillaWebPreview, alt: 'Preview of the portfolio home page' },
+      all: [
+        {
+          source: zeniaVillaWeb,
+          alt: 'Portfolio home page showing the name Zenia Villa, quick links, skill tags, and Work and About cards',
+        },
+      ],
+    },
     overview:
       "This is my personal portfolio — an ongoing project I keep coming back to. This latest round added new projects, a few hand-built Lit web components, and a tightened visual design. The stack is React + TypeScript + Tailwind CSS v4, with three hand-built Lit web components thrown in to prove I know the web platform, not just React.",
     challenge:
       "The tricky part was figuring out how to honestly represent AI-assisted development without it feeling like a crutch or an afterthought. There's a real temptation to either over-claim or under-claim. The actual truth is more interesting: Claude was the planning partner, TypeScript compiler, and rubber duck—but every design decision, every content choice, and every judgment call was mine. The site needed to reflect that.",
     technicalApproach:
-      "The three Lit web components—a skill chip, a terminal typer, and a timeline entry—were chosen because they're the cleanest demonstration of why web components exist: self-contained, shadow-DOM-encapsulated, and framework-agnostic. They use CSS custom properties to read theme tokens from the host document, so dark/light mode just works. React wraps each one for clean JSX usage and event bridging.",
+      "The three Lit web components—a skill chip, a terminal typer, and a timeline entry—were chosen because they're the cleanest demonstration of why web components exist: self-contained, shadow-DOM-encapsulated, and framework-agnostic. They use CSS custom properties to read theme tokens from the host document, so dark/light mode just works. React wraps each one for clean JSX usage.",
     reflection: [
       "Honestly, AI-assisted development is genuinely different from the hype on both sides. It didn't write the site; it helped me think through what to add faster and more carefully. I came in with a vague idea and left with a clear, specific plan."
     ],

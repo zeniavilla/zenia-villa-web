@@ -23,27 +23,30 @@ function Background() {
   return (
     <div
       ref={ref}
-      className={`py-12 md:py-16 lg:py-20 border-b border-border transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      className={`pt-8 md:pt-10 lg:pt-12 pb-12 md:pb-16 lg:pb-20 border-b border-border transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
       <section>
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-foreground mb-6 md:mb-8">
+        <h2 className="text-2xl md:text-3xl font-light text-foreground mb-6 md:mb-8">
           How I got here
         </h2>
         <figure className="mb-8 md:mb-10">
           <img
             src={zv}
             alt="Zenia Villa presenting"
-            className="w-full aspect-[3/2] object-cover rounded-2xl"
+            className="w-full aspect-[3/2] md:aspect-[21/9] object-cover object-[50%_55%] rounded-2xl"
             loading="lazy"
           />
         </figure>
-        <div className="space-y-4 md:space-y-6 text-foreground font-light text-base md:text-lg leading-relaxed max-w-4xl">
+        <div className="space-y-4 md:space-y-6 text-foreground font-light text-base md:text-lg leading-relaxed max-w-[50rem]">
           {ABOUT_CONTENT.intro.map((item, i) => (
             <p key={i}>{item}</p>
           ))}
           <div className="space-y-4 pl-6 border-l-2 border-border">
-            {ABOUT_CONTENT.highlights.map((item, i) => (
-              <p key={i}>{item}</p>
+            {ABOUT_CONTENT.highlights.map(item => (
+              <p key={item.label}>
+                <strong className="font-normal">{item.label}</strong>
+                {item.text}
+              </p>
             ))}
           </div>
         </div>
@@ -60,10 +63,10 @@ function Experience() {
       className={`py-12 md:py-16 lg:py-20 border-b border-border transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
       <section>
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-foreground mb-10 md:mb-12">
+        <h2 className="text-2xl md:text-3xl font-light text-foreground mb-10 md:mb-12">
           Experience
         </h2>
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-8 max-w-[50rem]">
           {EXPERIENCE_DATA.map(item => (
             <ZvTimelineEntry
               key={item.id}
@@ -88,15 +91,18 @@ function Skills() {
       className={`py-12 md:py-16 lg:py-20 border-b border-border transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
       <section>
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-foreground mb-6 md:mb-8">
+        <h2 className="text-2xl md:text-3xl font-light text-foreground mb-6 md:mb-8">
           Skills
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <div className="space-y-8 md:space-y-6">
           {SKILL_GROUPS.map(group => {
             const groupSkills = SKILLS.filter(s => s.category === group.category);
             return (
-              <div key={group.category}>
-                <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">
+              <div
+                key={group.category}
+                className="md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:items-baseline"
+              >
+                <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-3 md:mb-0 leading-relaxed">
                   {group.label}
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -124,7 +130,7 @@ function GetInTouch() {
       className={`py-12 md:py-16 lg:py-20 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
       <section>
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-foreground mb-6 md:mb-8">
+        <h2 className="text-2xl md:text-3xl font-light text-foreground mb-6 md:mb-8">
           Get in Touch
         </h2>
         <div className="flex flex-col gap-4 md:gap-6 mt-6 md:mt-8">
@@ -153,10 +159,10 @@ function GetInTouch() {
 
 export default function About() {
   return (
-    <div className="max-w-4xl mx-auto px-8 md:px-10 lg:px-12 pb-6 md:pb-8">
+    <div className="max-w-5xl mx-auto px-8 md:px-10 lg:px-12 pb-6 md:pb-8">
       <SectionTitle
         title="About"
-        description="Frontend engineer with a unique journey through retail, product design, and marketing—bringing a decade of UX thinking to building intuitive web experiences."
+        description="Senior frontend engineer who turns complex systems into interfaces people understand. I got here through retail, product design, and marketing."
         button={
           <Button
             asChild

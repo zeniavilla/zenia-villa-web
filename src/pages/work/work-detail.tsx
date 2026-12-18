@@ -1,4 +1,5 @@
 import { PROJECTS } from '@/data/projects.ts';
+import { DIAGRAMS } from '@/components/diagrams';
 import { useParams, useNavigate } from 'react-router';
 import { ArrowLeft, Calendar, Clock, ExternalLink, Github } from 'lucide-react';
 import { useScrollFade } from '@/hooks/useScrollFade.ts';
@@ -24,6 +25,8 @@ export default function WorkDetail() {
   }
 
   const project = PROJECTS[id];
+
+  const diagram = project.diagram ? DIAGRAMS[project.diagram] : undefined;
 
   const sections = [
     { title: 'Overview', content: project.overview },
@@ -76,10 +79,10 @@ export default function WorkDetail() {
             )}
           </div>
 
-          <h1 className="text-3xl md:text-4xl lg:text-6xl font-light text-foreground mb-3 md:mb-4">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-light text-foreground mb-3 md:mb-4">
             {project.title}
           </h1>
-          <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground font-light">
+          <p className="text-base md:text-lg lg:text-xl text-muted-foreground font-light">
             {project.tagline}
           </p>
         </div>
@@ -132,6 +135,16 @@ export default function WorkDetail() {
               </p>
             </section>
           ))}
+
+          {/* Diagram */}
+          {diagram && (
+            <section>
+              <h2 className="text-2xl md:text-3xl font-light text-foreground mb-6 md:mb-8">
+                {diagram.title}
+              </h2>
+              <diagram.component />
+            </section>
+          )}
 
           {/* Image Gallery */}
           {project.images && project.images.all.length > 0 && (

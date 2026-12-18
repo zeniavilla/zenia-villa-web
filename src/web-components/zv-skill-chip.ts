@@ -37,16 +37,16 @@ export class ZvSkillChip extends LitElement {
     .chip {
       display: inline-flex;
       align-items: center;
-      padding: 0.25rem 0.75rem;
-      border-radius: 9999px;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.375rem;
       font-size: 0.75rem;
       font-weight: 400;
       line-height: 1.5;
       font-family: inherit;
       white-space: nowrap;
-      border: 1px solid var(--tag-border, oklch(0.72 0.14 70 / 0.40));
-      background: var(--tag, oklch(0.78 0.14 75 / 0.14));
-      color: var(--tag-foreground, oklch(0.50 0.11 65));
+      border: 1px solid var(--tag-border, transparent);
+      background: var(--tag, oklch(0.129 0.042 264.695 / 0.06));
+      color: var(--tag-foreground, oklch(0.129 0.042 264.695));
     }
 
     /* AI variant: only for the "AI-assisted" project badge */

@@ -15,7 +15,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     company: 'Eluvio',
     isCurrent: true,
     body: [
-      "Eluvio has been my initiation into the tech startup world, and it has been quite the learning curve (with just as much payoff). I have quickly learned what it means to completely own a product, building a few core applications from scratch. Since the team is lean, I have gained first-hand exposure to architectural design and have stepped into multiple roles for my own projects—from creating thoughtful designs to jumping in on manual testing and even driving them forward. More than anything, I've become more passionate about Product Engineering—developing for the user and their specific needs, rather than just focusing on the technical code requirements.",
+      "I own products end to end, including several core applications I built from scratch. On a lean team, I architect the frontend, co-design backend systems with our CTO, and see projects through launch. Highlights include a reusable 3-layer profile system that cut live event setup from 2+ hours to 10 minutes, and an ingest pipeline refactor that cut blockchain transaction costs by 65%. My focus has been product engineering, building for what users actually need.",
     ],
   },
   {
@@ -24,8 +24,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     title: 'Software Engineer',
     company: 'IBM Aspera',
     body: [
-      "I joined the IBM Aspera team as it was in the beginning stages of Aspera on Cloud (AoC), a SaaS file transfer application. After doing some server-side work for web apps Faspex and Files, I had the opportunity to build features on the client-side and quickly joined the frontend development team. Throughout my time at Aspera, I've moved through the pipeline (pun intended) of fixing small bugs to implementing major features and being an active part of design + development discussions.",
-      "I transitioned into working on Faspex, which I became the application lead for toward the end of my tenure. I was part of an organized effort to build new features that fully utilized the Carbon Design System. This involved more involvement in design reviews as well as fixing critical production bugs reported by customers.",
+      "I joined just as Aspera on Cloud, a SaaS file transfer app, was getting started. I moved from server-side work on Faspex and Files to the frontend team, growing from bug fixes to major features. As application lead for Faspex, I built new features on the Carbon Design System and fixed critical customer-reported bugs."
     ],
   },
   {
@@ -34,7 +33,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     title: 'Transition',
     company: 'Learning web development',
     body: [
-      "Coding has been a passion since high school, which resurfaced after I customized the client-side code for the AMCT Design website. While I enjoyed my previous roles, I felt ready for a new challenge. I decided to fully commit to a career change, pausing my work to dedicate seven months to intensive learning (8+ hours a day). I created a structured path using resources like Code School and Learn.co to master JavaScript, Ruby on Rails, and React. Thankfully it paid off; I transitioned into tech, moving to the Bay Area to join IBM.",
+      "I spent seven months learning full time (8+ hours a day): JavaScript, Ruby on Rails, and React. Then I moved to the Bay Area to join IBM.",
     ],
   },
   {
@@ -43,20 +42,33 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     title: 'Marketing Coordinator & Manager',
     company: 'AMCT Design · Giumarra Companies',
     body: [
-      "During this time, I took on various roles in different industries. Key highlights include producing major tradeshows for an internationally-recognized produce brand, driving social media strategy and content creation, building and managing a startup's website, and developing a solid background in sales. Each experience contributed to my creativity and product-minded thinking, which are skills I actively apply as a developer.",
+      "Trade shows, social media, a startup's website, and sales. Each one shaped how I think about products.",
     ],
   },
 ];
 
 export const ABOUT_CONTENT = {
   intro: [
-    "My name is Zenia (pronounced Zee-nee-uh). I'm a software engineer at Eluvio, with a focus on frontend.",
-    "I'm pretty obsessed with the user experience, which I've focused on throughout my education and career. This healthy obsession has been the driving thread throughout my work. I've used this focus to tackle problems in wildly different fields, proving that great UX is universal:",
+    "My name is Zenia (pronounced Zee-nee-uh). I'm a senior software engineer at Eluvio, focused on frontend architecture.",
+    "One thread runs through everything I've done: an obsession with the user experience. I've followed it through some pretty different areas:",
   ],
+  // `label` renders bold so readers can skim the areas; `text` follows it directly.
   highlights: [
-    "My education in Apparel Merchandising & Management sparked my UX obsession. I learned the core flow of the in-store customer journey, studying how to optimize the retail environment and products to convert shoppers into customers.",
-    "In Product Development for Interior Design (AMCT Design), I applied that skill by translating high-end textile concepts into simple, buildable carpet products, spearheading projects from initial design concept through development, production, and final installation.",
-    "For the massively recognized Nature's Partner brand (Giumarra Companies), I managed key marketing channels—from producing major trade shows and designing retailer sales materials, to launching early consumer-focused campaigns—all to help keep the brand visible on nearly every major grocery shelf across the US and Canada.",
-    "Today, in SaaS Enterprise-level Products (IBM & Eluvio), I bring this background to the frontend. As a software engineer, I'm the puzzle solver for gnarly tech (like cloud and blockchain), building intuitive interfaces from the most complex enterprise requirements.",
+    {
+      label: 'Fashion Retailing',
+      text: ' taught me the core flow of the in-store customer experience: how the environment and products turn shoppers into customers.',
+    },
+    {
+      label: 'Product Development for Interior Design',
+      text: ' (AMCT Design) taught me to turn high-end concepts into products that can actually be built.',
+    },
+    {
+      label: "Marketing for Nature's Partner",
+      text: ' (Giumarra Companies) taught me to keep a brand visible on grocery shelves across the US and Canada.',
+    },
+    {
+      label: 'Enterprise SaaS',
+      text: ' (IBM & Eluvio) is where it all comes together: building for complex systems like file transfer and blockchain.',
+    },
   ],
 };
