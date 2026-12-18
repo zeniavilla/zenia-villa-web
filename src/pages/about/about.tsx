@@ -29,6 +29,14 @@ function Background() {
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-foreground mb-6 md:mb-8">
           How I got here
         </h2>
+        <figure className="mb-8 md:mb-10">
+          <img
+            src={zv}
+            alt="Zenia Villa presenting"
+            className="w-full aspect-[3/2] object-cover rounded-2xl"
+            loading="lazy"
+          />
+        </figure>
         <div className="space-y-4 md:space-y-6 text-foreground font-light text-base md:text-lg leading-relaxed max-w-4xl">
           {ABOUT_CONTENT.intro.map((item, i) => (
             <p key={i}>{item}</p>
@@ -146,12 +154,10 @@ function GetInTouch() {
 
 export default function About() {
   return (
-    <div className="max-w-4xl mx-auto px-8 md:px-10 lg:px-12 pb-6 md:pb-8">
+    <div className="max-w-4xl mx-auto px-8 md:px-10 lg:px-12 py-6 md:py-8">
       <SectionTitle
         title="About"
         description="Frontend engineer with a unique journey through retail, product design, and marketing—bringing a decade of UX thinking to building intuitive web experiences."
-        image={zv}
-        imageAlt="Zenia Villa presenting"
         button={
           <Button
             asChild
