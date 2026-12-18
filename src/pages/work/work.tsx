@@ -114,7 +114,7 @@ export default function Work() {
   );
 
   return (
-    <div className="max-w-4xl mx-auto px-8 md:px-10 lg:px-12 py-6 md:py-8">
+    <div className="max-w-4xl mx-auto px-8 md:px-10 lg:px-12 pb-6 md:pb-8">
       <SectionTitle
         title="Work"
         description="A collection of projects spanning my time at IBM, Eluvio, and beyond."

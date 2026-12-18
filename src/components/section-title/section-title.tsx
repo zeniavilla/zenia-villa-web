@@ -35,8 +35,8 @@ function SectionTitle({
   };
 
   return (
-    <div className={`${border ? "border-b border-border py-8 md:py-12 lg:py-16" : ""}`}>
-      <div className="flex flex-col md:flex-row items-start mb-4 md:mb-6 gap-6 md:gap-8 lg:gap-12">
+    <div className={`${border ? "border-b border-border pt-6 md:pt-8 lg:pt-10 pb-8 md:pb-10 lg:pb-12" : ""}`}>
+      <div className="flex flex-col md:flex-row items-start gap-6 md:gap-8 lg:gap-12">
         {/* Photo */}
         {
           image &&
