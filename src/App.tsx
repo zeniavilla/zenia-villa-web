@@ -40,7 +40,7 @@ const WorkDetail = lazy(() => import('@/pages/work/work-detail.tsx'));
 
 const App = () => {
   return (
-    <ThemeProvider defaultTheme="dark" storageKey="zv-ui-theme">
+    <ThemeProvider storageKey="zv-ui-theme">
       <Router>
         <div className="min-h-screen flex flex-col bg-gradient-to-b from-background via-background to-muted/10">
           <ScrollToTop />
