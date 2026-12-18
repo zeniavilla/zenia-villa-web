@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router';
 import { ArrowLeft, Calendar, Clock, ExternalLink, Github } from 'lucide-react';
 import { useScrollFade } from '@/hooks/useScrollFade.ts';
 import { ZvSkillChip } from '@/web-components/react/ZvSkillChip';
-import { Badge } from '@/components/ui/badge';
 
 export default function WorkDetail() {
   const { id } = useParams<{ id: string }>();
@@ -89,9 +88,7 @@ export default function WorkDetail() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             {project.technologies.map(tech => (
-              <Badge key={tech} variant="outline" className="text-xs md:text-sm font-light">
-                {tech}
-              </Badge>
+              <ZvSkillChip key={tech} label={tech} />
             ))}
           </div>
           <div className="flex gap-3">

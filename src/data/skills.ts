@@ -14,15 +14,15 @@ export const SKILLS: Skill[] = [
   { label: 'CSS', category: 'language', featured: false },
   // Frameworks & Libraries
   { label: 'React', category: 'framework', featured: true },
-  { label: 'Lit', category: 'framework', featured: true },
-  { label: 'Web Components', category: 'framework', featured: true },
+  { label: 'Lit', category: 'framework', featured: false },
+  { label: 'Web Components', category: 'framework', featured: false },
   { label: 'Node.js', category: 'framework', featured: false },
-  { label: 'MobX', category: 'framework', featured: false },
+  { label: 'MobX', category: 'framework', featured: true },
   // UI & Design Systems
-  { label: 'Tailwind CSS', category: 'ui', featured: true },
+  { label: 'Tailwind CSS', category: 'ui', featured: false },
   { label: 'shadcn/ui', category: 'ui', featured: false },
   { label: 'Carbon Design System', category: 'ui', featured: false },
-  { label: 'Mantine', category: 'ui', featured: false },
+  { label: 'Mantine', category: 'ui', featured: true },
   // Tools & Platforms
   { label: 'Vite', category: 'tool', featured: false },
   { label: 'Webpack', category: 'tool', featured: false },
@@ -30,9 +30,8 @@ export const SKILLS: Skill[] = [
   { label: 'Figma', category: 'tool', featured: false },
   { label: 'Storybook', category: 'tool', featured: false },
   // AI Tools
-  { label: 'Claude API', category: 'ai', featured: true },
-  { label: 'Prompt Engineering', category: 'ai', featured: true },
-  { label: 'Model Context Protocol', category: 'ai', featured: true },
+  { label: 'Claude', category: 'ai', featured: true },
+  { label: 'Prompt Engineering', category: 'ai', featured: false }
 ];
 
 export const SKILL_GROUPS: { label: string; category: SkillCategory }[] = [

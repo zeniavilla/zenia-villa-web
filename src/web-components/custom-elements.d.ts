@@ -20,7 +20,7 @@ declare module 'react' {
     interface IntrinsicElements {
       'zv-skill-chip': CustomEl<{
         label?: string;
-        variant?: 'primary' | 'secondary' | 'ai';
+        variant?: 'primary' | 'ai';
       }>;
       'zv-terminal': CustomEl<{
         speed?: number;

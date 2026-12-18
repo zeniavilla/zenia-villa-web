@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { Badge } from '@/components/ui/badge.tsx';
 import SectionTitle from '@/components/section-title/section-title.tsx';
 import { ZvSkillChip } from '@/web-components/react/ZvSkillChip';
 import { PROJECTS, colorClasses, type ProjectCategory } from '@/data/projects';
@@ -87,9 +86,7 @@ function ProjectCard({
             </p>
             <div className="flex flex-wrap gap-2 md:gap-3">
               {technologies.map(tech => (
-                <Badge key={tech} variant="outline" className="bg-background/50 text-xs md:text-sm">
-                  {tech}
-                </Badge>
+                <ZvSkillChip key={tech} label={tech} />
               ))}
             </div>
           </div>

@@ -1,17 +1,15 @@
 import { LitElement, html, css } from 'lit';
 
 /**
- * <zv-skill-chip> — A self-contained skill tag with an optional shimmer animation.
+ * <zv-skill-chip> — A read-only label for skills, technologies and project flags.
  *
- * Uses CSS custom properties from the host document (--foreground, --muted,
- * --border, --ai-accent) so it adapts to light/dark mode automatically.
+ * Uses CSS custom properties from the host document (--tag, --tag-foreground,
+ * --tag-border, --ai-accent) so it adapts to light/dark mode automatically.
  *
  * Attributes:
  *   label    — the text to display
- *   variant  — "primary" | "secondary" | "ai"  (default: "primary")
- *
- * Events:
- *   chip-click — fired when the chip is clicked, with { detail: { label, variant } }
+ *   variant  — "primary" | "ai"  (default: "primary"). Reserve "ai" for the
+ *              "AI-assisted" project badge; it is the only violet on the site.
  */
 export class ZvSkillChip extends LitElement {
   static override properties = {
@@ -23,7 +21,7 @@ export class ZvSkillChip extends LitElement {
   // would shadow Lit's reactive prototype accessor when useDefineForClassFields=true.
   // Default values are set in the constructor (through the reactive setter).
   declare label: string;
-  declare variant: 'primary' | 'secondary' | 'ai';
+  declare variant: 'primary' | 'ai';
 
   constructor() {
     super();
@@ -39,60 +37,28 @@ export class ZvSkillChip extends LitElement {
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
       padding: 0.25rem 0.75rem;
       border-radius: 9999px;
       font-size: 0.75rem;
       font-weight: 400;
       line-height: 1.5;
       font-family: inherit;
-      cursor: default;
-      border: 1px solid var(--border, oklch(0.929 0.013 255.508));
-      background: var(--muted, oklch(0.968 0.007 247.896));
-      color: var(--muted-foreground, oklch(0.554 0.046 257.417));
-      position: relative;
-      overflow: hidden;
-      transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
       white-space: nowrap;
+      border: 1px solid var(--tag-border, oklch(0.72 0.14 70 / 0.40));
+      background: var(--tag, oklch(0.78 0.14 75 / 0.14));
+      color: var(--tag-foreground, oklch(0.50 0.11 65));
     }
 
-    /* AI variant */
+    /* AI variant: only for the "AI-assisted" project badge */
     :host([variant='ai']) .chip {
       border-color: var(--ai-accent, oklch(0.55 0.18 280));
       color: var(--ai-accent, oklch(0.55 0.18 280));
-      background: oklch(0.55 0.18 280 / 0.1);
-      transition:
-        background 1500ms ease 250ms,
-        box-shadow 1500ms ease 250ms;
+      background: var(--ai-accent-muted, oklch(0.55 0.18 280 / 0.1));
     }
-
-    :host([variant='ai']) .chip:hover {
-      background: oklch(0.48 0.20 280 / 0.38);
-      box-shadow: 0 0 14px 3px oklch(0.55 0.18 280 / 0.35);
-    }
-
   `;
 
-  private _handleClick() {
-    this.dispatchEvent(
-      new CustomEvent('chip-click', {
-        detail: { label: this.label, variant: this.variant },
-        bubbles: true,
-        composed: true,
-      })
-    );
-  }
-
   override render() {
-    return html`
-      <span
-        class="chip"
-        part="chip"
-        @click=${this._handleClick}
-      >
-        ${this.label}
-      </span>
-    `;
+    return html`<span class="chip" part="chip">${this.label}</span>`;
   }
 }
 

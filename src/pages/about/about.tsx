@@ -104,7 +104,6 @@ function Skills() {
                     <ZvSkillChip
                       key={skill.label}
                       label={skill.label}
-                      variant={skill.category === 'ai' ? 'ai' : 'primary'}
                     />
                   ))}
                 </div>

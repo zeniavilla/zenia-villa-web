@@ -47,7 +47,7 @@ export default function BuiltWithAI() {
           {['React', 'TypeScript', 'Lit', 'Tailwind CSS'].map(t => (
             <ZvSkillChip key={t} label={t} variant="primary" />
           ))}
-          <ZvSkillChip label="Claude" variant="ai" />
+          <ZvSkillChip label="Claude" />
         </div>
       </div>
 

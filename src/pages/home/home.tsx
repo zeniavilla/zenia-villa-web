@@ -88,7 +88,7 @@ export default function Home() {
                 )}
               </div>
               <div className="flex items-center gap-3 shrink-0">
-                <span className="hidden md:block text-sm text-muted-foreground font-light max-w-sm truncate">
+                <span className="hidden md:block md:w-96 text-sm text-muted-foreground font-light truncate">
                   {project.tagline}
                 </span>
                 <ArrowUpRight
@@ -111,7 +111,6 @@ export default function Home() {
             <ZvSkillChip
               key={skill.label}
               label={skill.label}
-              variant={skill.category === 'ai' ? 'ai' : 'primary'}
             />
           ))}
         </div>
