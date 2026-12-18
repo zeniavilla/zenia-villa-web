@@ -8,10 +8,10 @@ import GitHubIcon from '@/components/icons/GitHubIcon.tsx';
 import LinkedInIcon from '@/components/icons/LinkedInIcon.tsx';
 
 const HERO_STRINGS = [
-  'Senior Software Engineer',
-  'AI-era builder',
-  'Frontend specialist',
-  'Vibe coder',
+  'Senior software engineer',
+  'Frontend architect',
+  'Systems thinker',
+  'Pairs with AI',
 ];
 
 const SOCIAL_LINKS = [
@@ -30,7 +30,7 @@ export default function Home() {
       <section className="min-h-[80vh] flex flex-col justify-center px-8 md:px-10 lg:px-12 py-16 max-w-5xl mx-auto">
         <div className="space-y-6">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Software Engineer
+            Based in the Bay Area
           </p>
           <h1 className="text-6xl md:text-7xl lg:text-8xl font-light text-foreground tracking-tight">
             Zenia Villa
